@@ -9,6 +9,8 @@ description: |-
 
 Returns Turbonomic workflows, optionally filtered by type or display name. Use this data source to look up workflow UUIDs for reference in other resources.
 
+~> **Note** This data source is in PREVIEW. It is functional and supported but may have breaking changes before general availability.
+
 ## Example Usage
 
 ```terraform

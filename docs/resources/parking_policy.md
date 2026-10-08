@@ -9,6 +9,8 @@ description: |-
 
 Manages a Turbonomic parking policy. Parking policies define rules for automatically stopping (parking) and starting cloud workloads on a schedule to reduce costs. Reference a timespan schedule UUID from the turbonomic_timespan data source.
 
+~> **Note** This resource is in PREVIEW. It is functional and supported but may have breaking changes before general availability.
+
 ## Example Usage
 
 ```terraform

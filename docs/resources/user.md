@@ -9,6 +9,8 @@ description: |-
 
 Manages a local Turbonomic user account including role assignments and group scope. LDAP users are managed externally and should be read via the turbonomic_user data source. The password attribute is write-only and never stored in state.
 
+~> **Note** This resource is in PREVIEW. It is functional and supported but may have breaking changes before general availability.
+
 ## Example Usage
 
 ```terraform

@@ -9,6 +9,8 @@ description: |-
 
 Returns all Turbonomic groups, optionally filtered by display name (exact match) and/or group type. Omitting both filters returns every group visible to the authenticated user.
 
+~> **Note** This data source is in PREVIEW. It is functional and supported but may have breaking changes before general availability.
+
 ## Example Usage
 
 ### All groups

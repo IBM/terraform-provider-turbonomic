@@ -1,5 +1,5 @@
 ---
-page_title: "azurerm"
+page_title: "Azure"
 description: |-
  This guide focuses on different Azure resources examples using Turbonomic recommendations.
 ---
@@ -140,7 +140,7 @@ data "azurerm_resources" "example" {
       + resource_group_name = "terraformResourceGroup1"
       + resources           = [
           + {
-              + id                  = "/subscriptions/758ad253-cbf5-4b18-8863-3eed0825bf07/resourceGroups/terraformResourceGroup1/providers/Microsoft.Network/networkInterfaces/terraformNetworkInterface1"
+              + id                  = "/subscriptions/<subscription_id>/resourceGroups/terraformResourceGroup1/providers/Microsoft.Network/networkInterfaces/terraformNetworkInterface1"
               + location            = "westeurope"
               + name                = "terraformNetworkInterface1"
               + resource_group_name = "terraformResourceGroup1"
@@ -148,13 +148,13 @@ data "azurerm_resources" "example" {
               + type                = "Microsoft.Network/networkInterfaces"
             },
           + {
-              + id                  = "/subscriptions/758ad253-cbf5-4b18-8863-3eed0825bf07/resourceGroups/TERRAFORMRESOURCEGROUP1/providers/Microsoft.Compute/virtualMachines/terraformDemo1"
+              + id                  = "/subscriptions/<subscription_id>/resourceGroups/TERRAFORMRESOURCEGROUP1/providers/Microsoft.Compute/virtualMachines/terraformDemo1"
               + location            = "westeurope"
               + name                = "terraformDemo1"
               + resource_group_name = "TERRAFORMRESOURCEGROUP1"
               + tags                = {
                   + turbo_comment = "terraform_development"
-                  + turbo_owner   = "raymileo_at_ibmcom"
+                  + turbo_owner   = "first.last@ibm.com"
                   + turbo_park    = "true"
                   + turbo_team    = "appinfra_integrations"
                   + turbo_ttl     = "070125"
@@ -163,13 +163,13 @@ data "azurerm_resources" "example" {
               + type                = "Microsoft.Compute/virtualMachines"
             },
           + {
-              + id                  = "/subscriptions/758ad253-cbf5-4b18-8863-3eed0825bf07/resourceGroups/TERRAFORMRESOURCEGROUP1/providers/Microsoft.Compute/disks/terraformDemo1_disk1_33c86b70a52a4e04a14c04f1dc633a79"
+              + id                  = "/subscriptions/<subscription_id>/resourceGroups/TERRAFORMRESOURCEGROUP1/providers/Microsoft.Compute/disks/terraformDemo1_disk1_33c86b70a52a4e04a14c04f1dc633a79"
               + location            = "westeurope"
               + name                = "terraformDemo1_disk1_33c86b70a52a4e04a14c04f1dc633a79"
               + resource_group_name = "TERRAFORMRESOURCEGROUP1"
               + tags                = {
                   + turbo_comment = "terraform_development"
-                  + turbo_owner   = "raymileo_at_ibmcom"
+                  + turbo_owner   = "first.last@ibm.com"
                   + turbo_park    = "true"
                   + turbo_team    = "appinfra_integrations"
                   + turbo_ttl     = "070125"

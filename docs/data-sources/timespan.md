@@ -9,6 +9,8 @@ description: |-
 
 Returns Turbonomic time-span schedules (parking schedules), optionally filtered by display name. Reference a timespan UUID in turbonomic_parking_policy via the attach_schedule block.
 
+~> **Note** This data source is in PREVIEW. It is functional and supported but may have breaking changes before general availability.
+
 ## Example Usage
 
 ```terraform

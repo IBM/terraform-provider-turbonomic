@@ -9,6 +9,8 @@ description: |-
 
 Manages a Turbonomic placement policy. Placement policies control where virtual machines can or cannot run relative to groups of hosts, clusters, or other VMs.
 
+~> **Note** This resource is in PREVIEW. It is functional and supported but may have breaking changes before general availability.
+
 ## Example Usage
 
 ```terraform

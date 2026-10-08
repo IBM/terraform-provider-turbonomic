@@ -9,6 +9,8 @@ description: |-
 
 Returns Turbonomic users, optionally filtered by username, role, or login provider. Requires ADMINISTRATOR or SITE_ADMIN privileges. Sensitive fields (password, authToken) are never written to state.
 
+~> **Note** This data source is in PREVIEW. It is functional and supported but may have breaking changes before general availability.
+
 ## Example Usage
 
 ```terraform

@@ -9,6 +9,8 @@ description: |-
 
 A local, state-only resource that stores a named set of filter criteria. No Turbonomic API calls are made. Use the `criteria` output to reference this filter's criteria in other resources (e.g. via `dynamic "criteria_list"` in a `turbonomic_group`, or combined with `concat()` from multiple filters).
 
+~> **Note** This resource is in PREVIEW. It is functional and supported but may have breaking changes before general availability.
+
 ## Example Usage
 
 ```terraform

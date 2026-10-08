@@ -9,6 +9,8 @@ description: |-
 
 Returns all Turbonomic placement policies, optionally filtered by name, type, or enabled state. Use this data source to look up policy UUIDs for use in other resources.
 
+~> **Note** This data source is in PREVIEW. It is functional and supported but may have breaking changes before general availability.
+
 ## Example Usage
 
 ```terraform

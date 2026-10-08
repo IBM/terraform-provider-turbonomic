@@ -9,6 +9,8 @@ description: |-
 
 Returns Turbonomic probes (target types), optionally filtered by type or category. Use this data source to look up probe UUIDs before creating turbonomic_target resources.
 
+~> **Note** This data source is in PREVIEW. It is functional and supported but may have breaking changes before general availability.
+
 ## Example Usage
 
 ```terraform

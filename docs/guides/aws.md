@@ -1,5 +1,5 @@
 ---
-page_title: "aws"
+page_title: "AWS"
 description: |-
  This guide focuses on different AWS resources examples using Turbonomic recommendations.
 ---

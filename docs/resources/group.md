@@ -9,6 +9,8 @@ description: |-
 
 Manages a Turbonomic group. Groups are static (fixed UUID list) or dynamic (criteria-based) collections of entities. Use them to scope placement policies, settings policies, and user access.
 
+~> **Note** This resource is in PREVIEW. It is functional and supported but may have breaking changes before general availability.
+
 ## Example Usage
 
 ### Static group

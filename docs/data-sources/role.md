@@ -9,6 +9,8 @@ description: |-
 
 Returns Turbonomic roles, optionally filtered by name. Use this data source to look up role names for use in turbonomic_user resources.
 
+~> **Note** This data source is in PREVIEW. It is functional and supported but may have breaking changes before general availability.
+
 ## Example Usage
 
 ```terraform

@@ -9,6 +9,8 @@ description: |-
 
 Manages a Turbonomic workflow. Workflows define external integrations (webhooks, action scripts, ServiceNow, Kafka) that are triggered on action lifecycle events. Currently supports WEBHOOK type; other orchestrator types can be referenced via the turbonomic_workflow data source.
 
+~> **Note** This resource is in PREVIEW. It is functional and supported but may have breaking changes before general availability.
+
 ## Example Usage
 
 ```terraform

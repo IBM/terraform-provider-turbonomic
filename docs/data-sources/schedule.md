@@ -9,6 +9,8 @@ description: |-
 
 Returns all Turbonomic schedules, optionally filtered by display name (exact match). Schedules are referenced by UUID in turbonomic_settings_policy resources.
 
+~> **Note** This data source is in PREVIEW. It is functional and supported but may have breaking changes before general availability.
+
 ## Example Usage
 
 ```terraform

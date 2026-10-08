@@ -9,6 +9,8 @@ description: |-
 
 Returns all Turbonomic settings (automation) policies, optionally filtered by name, entity type, or disabled state. Use this data source to look up policy UUIDs for use in other resources.
 
+~> **Note** This data source is in PREVIEW. It is functional and supported but may have breaking changes before general availability.
+
 ## Example Usage
 
 ```terraform

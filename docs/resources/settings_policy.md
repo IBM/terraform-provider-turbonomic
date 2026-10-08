@@ -9,6 +9,8 @@ description: |-
 
 Manages a Turbonomic settings (automation) policy. Settings policies control action automation modes, scaling limits, and utilisation thresholds for a scoped set of entity groups.
 
+~> **Note** This resource is in PREVIEW. It is functional and supported but may have breaking changes before general availability.
+
 ## Example Usage
 
 ```terraform

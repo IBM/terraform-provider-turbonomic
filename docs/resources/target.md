@@ -9,6 +9,8 @@ description: |-
 
 Manages a Turbonomic target (probe). Targets tell Turbonomic what to discover and monitor - cloud accounts, hypervisors, Kubernetes clusters, ITSM systems, and more.
 
+~> **Note** This resource is in PREVIEW. It is functional and supported but may have breaking changes before general availability.
+
 -> **Note** Requires Terraform 1.10+ when using `input_fields_wo` with ephemeral values.
 
 ## Example Usage

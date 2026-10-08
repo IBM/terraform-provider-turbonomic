@@ -9,6 +9,8 @@ description: |-
 
 Returns all Turbonomic targets (probes), optionally filtered by probe type and/or category. No inputs are required - omitting both filters returns every target. Secret credential fields are never included in the results.
 
+~> **Note** This data source is in PREVIEW. It is functional and supported but may have breaking changes before general availability.
+
 ## Example Usage
 
 ### All targets

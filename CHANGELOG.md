@@ -1,3 +1,12 @@
+## 2.1.0
+
+NOTES:
+
+- Upgrade `google.golang.org/grpc` to v1.83.2 (resolves WS-2026-0025, GHSA-hrxh-6v49-42gf, CVE-2026-84304, CVE-2026-84445, CVE-2026-84303)
+- Upgrade `golang.org/x/crypto` to v0.56.0 (resolves CVE-2026-39827 thru CVE-2026-78662, CVE-2026-46595, CVE-2026-42508, CVE-2026-46597, CVE-2026-46598)
+- Upgrade `go.mongodb.org/mongo-driver` to v1.17.7 (resolves CVE-2026-2303)
+- Upgrade `golang.org/x/net` to v0.58.0 (resolves CVE-2026-25680)
+
 ## 2.0.0
 
 FEATURES:

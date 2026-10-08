@@ -9,6 +9,8 @@ description: |-
 
 Manages a Turbonomic action execution schedule. Schedules restrict when automated actions can run. Reference a schedule's UUID in turbonomic_settings_policy via schedule_uuid.
 
+~> **Note** This resource is in PREVIEW. It is functional and supported but may have breaking changes before general availability.
+
 ## Example Usage
 
 ```terraform

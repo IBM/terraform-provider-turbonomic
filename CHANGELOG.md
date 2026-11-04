@@ -1,3 +1,9 @@
+## 2.2.0
+
+NOTES:
+
+- Upgrade `golang.org/x/net` to v0.60.0 (resolves CVE-2026-78669)
+
 ## 2.1.0
 
 NOTES:

@@ -26,12 +26,12 @@ resource "turbonomic_settings_policy" "vm_automation" {
     category = "automationmanager"
 
     settings {
-      uuid  = "moveVirtualMachine"
+      uuid  = "move"
       value = "AUTOMATIC"
     }
 
     settings {
-      uuid  = "resizeVirtualMachine"
+      uuid  = "activate"
       value = "RECOMMEND"
     }
   }
@@ -60,7 +60,7 @@ resource "turbonomic_settings_policy" "vm_global_defaults" {
     category = "automationmanager"
 
     settings {
-      uuid  = "moveVirtualMachine"
+      uuid  = "move"
       value = "RECOMMEND"
     }
   }
@@ -105,7 +105,7 @@ Optional:
 
 Required:
 
-- `uuid` (String) Setting UUID (e.g. resizeTargetUtilizationVmem, moveVirtualMachine).
+- `uuid` (String) Setting UUID (e.g. move, suspend, activate, storageMove, resizeVcpuUpInBetweenThresholds). Valid UUIDs are entity-type scoped — run GET /api/v3/settings/automationmanager on your Turbonomic instance to list all available specs.
 - `value` (String) Setting value as a string. Enum settings: RECOMMEND, AUTOMATIC, MANUAL, DISABLED. Numeric: e.g. 90.0. Boolean: true or false.
 
 ## Import

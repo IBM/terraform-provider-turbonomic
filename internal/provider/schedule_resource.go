@@ -121,11 +121,11 @@ func (r *scheduleResource) Schema(_ context.Context, _ resource.SchemaRequest, r
 				Required:    true,
 			},
 			"start_time": schema.StringAttribute{
-				Description: "Start time of the daily window in ISO 8601 format (e.g. 2000-01-01T22:00:00).",
+				Description: "Start time of the daily window in ISO 8601 format (YYYY-MM-DDTHH:MM:SS). The date portion must match start_date — it sets the effective start date of the schedule in Turbonomic.",
 				Required:    true,
 			},
 			"end_time": schema.StringAttribute{
-				Description: "End time of the daily window in ISO 8601 format (e.g. 2000-01-02T06:00:00).",
+				Description: "End time of the daily window in ISO 8601 format (YYYY-MM-DDTHH:MM:SS). Use the same date as start_time, or the next day for windows that cross midnight.",
 				Required:    true,
 			},
 			"end_date": schema.StringAttribute{

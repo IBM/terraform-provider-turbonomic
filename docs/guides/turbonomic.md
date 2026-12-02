@@ -1,5 +1,5 @@
 ---
-page_title: "turbonomic"
+page_title: "Turbonomic"
 description: |-
   This guide covers all Turbonomic-native resources and data sources for managing Turbonomic configuration entirely in Terraform (Turbonomic as Code). These features are in PREVIEW.
 ---
@@ -74,8 +74,8 @@ resource "turbonomic_group" "prod_vms" {
 resource "turbonomic_schedule" "weekend" {
   display_name = "Weekend Maintenance"
   start_date   = "2025-01-01T00:00"
-  start_time   = "2000-01-01T22:00"
-  end_time     = "2000-01-02T06:00"
+  start_time   = "2025-01-01T22:00"
+  end_time     = "2025-01-02T06:00"
   time_zone    = "UTC"
 
   recurrence = {
@@ -94,11 +94,11 @@ resource "turbonomic_settings_policy" "prod_automation" {
   settings_managers {
     category = "automationmanager"
     settings {
-      uuid  = "moveVirtualMachine"
+      uuid  = "move"
       value = "AUTOMATIC"
     }
     settings {
-      uuid  = "resizeVirtualMachine"
+      uuid  = "activate"
       value = "RECOMMEND"
     }
   }

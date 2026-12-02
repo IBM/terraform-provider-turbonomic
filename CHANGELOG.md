@@ -1,3 +1,9 @@
+## 2.3.0
+
+BUG FIXES:
+
+- Fixed OAuth 2.0 authentication for all Turbo as Code resources.
+
 ## 2.2.0
 
 NOTES:

@@ -11,12 +11,12 @@ resource "turbonomic_settings_policy" "vm_automation" {
     category = "automationmanager"
 
     settings {
-      uuid  = "moveVirtualMachine"
+      uuid  = "move"
       value = "AUTOMATIC"
     }
 
     settings {
-      uuid  = "resizeVirtualMachine"
+      uuid  = "activate"
       value = "RECOMMEND"
     }
   }
@@ -45,7 +45,7 @@ resource "turbonomic_settings_policy" "vm_global_defaults" {
     category = "automationmanager"
 
     settings {
-      uuid  = "moveVirtualMachine"
+      uuid  = "move"
       value = "RECOMMEND"
     }
   }

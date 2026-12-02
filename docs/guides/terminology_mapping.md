@@ -47,7 +47,7 @@ The table below maps specific UI navigation paths and actions to the exact Terra
 | **Policies -> New Automation Policy -> Entity Type** | `entity_type` on `turbonomic_settings_policy` |
 | **Policies -> New Automation Policy -> Scope** | `scope_uuids` on `turbonomic_settings_policy` (list of group UUIDs) |
 | **Policies -> New Automation Policy -> Schedule** | `schedule_uuid` on `turbonomic_settings_policy` (UUID from `turbonomic_schedule`) |
-| **Policies -> New Automation Policy -> Action Mode** | `settings_managers` block, `uuid = "moveVirtualMachine"`, `value = "AUTOMATIC"` etc. |
+| **Policies -> New Automation Policy -> Action Mode** | `settings_managers` block, `uuid = "move"`, `value = "AUTOMATIC"` etc. |
 | **Policies -> New Automation Policy -> Utilisation** | `settings_managers` block, `uuid = "resizeTargetUtilizationVcpu"` etc. |
 | **Policies -> New Automation Policy -> Disable Policy** | `disabled = true` on `turbonomic_settings_policy` |
 | **Policies -> Search Automation Policies** | `turbonomic_settings_policy` data source with `name` / `entity_type` filter |
@@ -177,11 +177,11 @@ resource "turbonomic_settings_policy" "automation" {
     category = "automationmanager"
 
     settings {
-      uuid  = "moveVirtualMachine"
+      uuid  = "move"
       value = "AUTOMATIC"
     }
     settings {
-      uuid  = "resizeVirtualMachine"
+      uuid  = "activate"
       value = "MANUAL"
     }
   }
@@ -220,8 +220,8 @@ resource "turbonomic_settings_policy" "automation" {
 resource "turbonomic_schedule" "maintenance" {
   display_name = "Weekend Maintenance Window"
   start_date   = "2025-01-01T00:00"
-  start_time   = "2000-01-01T22:00"
-  end_time     = "2000-01-02T06:00"
+  start_time   = "2025-01-01T22:00"
+  end_time     = "2025-01-02T06:00"
   time_zone    = "America/New_York"
 
   recurrence = {
@@ -366,7 +366,7 @@ resource "turbonomic_user" "alice" {
 | 3. Go to Policies -> Automation Policies, create new for VirtualMachine | `turbonomic_settings_policy` resource |
 | 4. Set scope to "Prod VMs" group | `scope_uuids = [turbonomic_group.prod_vms.uuid]` |
 | 5. Set schedule to "Maintenance Window" | `schedule_uuid = turbonomic_schedule.maintenance.uuid` |
-| 6. Set Resize action mode to Automatic | `settings_managers { category = "automationmanager" settings { uuid = "resizeVirtualMachine" value = "AUTOMATIC" } }` |
+| 6. Set action mode to Automatic | `settings_managers { category = "automationmanager" settings { uuid = "move" value = "AUTOMATIC" } }` |
 
 ```terraform
 resource "turbonomic_group" "prod_vms" {
@@ -386,8 +386,8 @@ resource "turbonomic_group" "prod_vms" {
 resource "turbonomic_schedule" "maintenance" {
   display_name = "Maintenance Window"
   start_date   = "2025-01-01T00:00"
-  start_time   = "2000-01-01T22:00"
-  end_time     = "2000-01-02T06:00"
+  start_time   = "2025-01-01T22:00"
+  end_time     = "2025-01-02T06:00"
   time_zone    = "UTC"
 
   recurrence = {
@@ -406,7 +406,7 @@ resource "turbonomic_settings_policy" "prod_auto_resize" {
     category = "automationmanager"
 
     settings {
-      uuid  = "resizeVirtualMachine"
+      uuid  = "move"
       value = "AUTOMATIC"
     }
   }

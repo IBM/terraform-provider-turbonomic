@@ -96,7 +96,7 @@ func TestProviderOAuth(t *testing.T) {
 			Method:       http.MethodPost,
 			Path:         "/oauth2/token",
 			ResponseCode: http.StatusOK,
-			ResponseBody: `{"status":"ok"}`,
+			ResponseBody: oauthTokenResp,
 		},
 	}, LoginAndTagRoutes(t)...))
 	defer mockServer.Close()
@@ -146,6 +146,8 @@ func TestProviderNoHostname(t *testing.T) {
 	})
 }
 
+// TestProviderMultipleAuth verifies that an incomplete OAuth set is ignored, so
+// the username without a password is reported as a username/password error.
 func TestProviderMultipleAuth(t *testing.T) {
 
 	testConfig := `provider "turbonomic" {
@@ -162,7 +164,7 @@ func TestProviderMultipleAuth(t *testing.T) {
 			Steps: []resource.TestStep{
 				{
 					Config:      testConfig + resourceConfig,
-					ExpectError: regexp.MustCompile(`invalid attribute combination -> multiple authentication methods provided`),
+					ExpectError: regexp.MustCompile(`invalid attribute combination -> username/password`),
 				},
 			},
 		})
@@ -206,7 +208,7 @@ func TestProviderMissingClientSecret(t *testing.T) {
 			Steps: []resource.TestStep{
 				{
 					Config:      testConfig + resourceConfig,
-					ExpectError: regexp.MustCompile(`invalid attribute combination -> oAuth`),
+					ExpectError: regexp.MustCompile(`missing turbonomic api credentials`),
 				},
 			},
 		})
@@ -269,7 +271,7 @@ func TestProviderTurboApiNotWorking(t *testing.T) {
 			Steps: []resource.TestStep{
 				{
 					Config:      providerConfig + fmt.Sprintf(vmConfig, vmName, vmType, vmNewSize),
-					ExpectError: regexp.MustCompile(`Unable to create Turbonomic API client`),
+					ExpectError: regexp.MustCompile(`unable to create turbonomic api client`),
 				},
 			},
 		})

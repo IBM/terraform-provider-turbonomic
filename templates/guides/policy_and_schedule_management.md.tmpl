@@ -104,8 +104,8 @@ In the Turbonomic UI you choose a schedule from a dropdown. In Terraform you can
 resource "turbonomic_schedule" "maintenance" {
   display_name = "Weekend Maintenance Window"
   start_date   = "2025-01-01T00:00"
-  start_time   = "2000-01-01T22:00"
-  end_time     = "2000-01-02T06:00"
+  start_time   = "2025-01-01T22:00"
+  end_time     = "2025-01-02T06:00"
   time_zone    = "UTC"
 
   recurrence = {
@@ -158,19 +158,19 @@ resource "turbonomic_settings_policy" "prod_vm_automation" {
 
     # VM moves: automatic during maintenance window
     settings {
-      uuid  = "moveVirtualMachine"
+      uuid  = "move"
       value = "AUTOMATIC"
     }
 
-    # VM resize: recommend only (human approval required)
+    # VM start: recommend only (human approval required)
     settings {
-      uuid  = "resizeVirtualMachine"
+      uuid  = "activate"
       value = "RECOMMEND"
     }
 
     # VM suspension: disabled
     settings {
-      uuid  = "suspendVirtualMachine"
+      uuid  = "suspend"
       value = "DISABLED"
     }
   }
@@ -348,8 +348,8 @@ resource "turbonomic_group" "prod_hosts" {
 resource "turbonomic_schedule" "maintenance" {
   display_name = "Weekend Maintenance Window"
   start_date   = "2025-01-01T00:00"
-  start_time   = "2000-01-01T22:00"
-  end_time     = "2000-01-02T06:00"
+  start_time   = "2025-01-01T22:00"
+  end_time     = "2025-01-02T06:00"
   time_zone    = "UTC"
 
   recurrence = {
@@ -371,11 +371,11 @@ resource "turbonomic_settings_policy" "prod_automation" {
   settings_managers {
     category = "automationmanager"
     settings {
-      uuid  = "moveVirtualMachine"
+      uuid  = "move"
       value = "AUTOMATIC"
     }
     settings {
-      uuid  = "resizeVirtualMachine"
+      uuid  = "activate"
       value = "RECOMMEND"
     }
   }

@@ -17,13 +17,11 @@ package provider
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 	"os"
-	"slices"
-	"strings"
 
 	turboclient "github.com/IBM/turbonomic-go-client"
+	"github.com/IBM/turbonomic-go-client/api/generated"
 	turboLogging "github.com/IBM/turbonomic-go-client/logging"
 	v2 "github.com/IBM/turbonomic-go-client/v2"
 
@@ -239,47 +237,38 @@ func (p *turbonomicProvider) Configure(ctx context.Context, req provider.Configu
 		resp.Diagnostics.AddAttributeError(
 			path.Root("hostname"),
 			"missing turbonomic api hostname",
-			"the provider cannot create the turbonomic api client; missing or empty value for the Turbonomic API hostname. "+
+			"the provider cannot create the turbonomic api client; missing or empty value for the turbonomic api hostname. "+
 				"set the hostname value in the configuration or use the TURBO_HOSTNAME environment variable. "+
 				"if either is already set, ensure the value is not empty.",
 		)
 	}
 
-	if len(StringsWithValues(username, clientId)) != 1 {
-		resp.Diagnostics.AddError(
-			"invalid attribute combination -> multiple authentication methods provided",
-			"exactly one of these attributes must be configured: [username, client_id]",
-		)
-	}
+	// OAuth is used, taking precedence over username/password, only when all of
+	// client_id, client_secret and role are configured. Otherwise the provider
+	// falls back to username/password.
+	useOAuth := len(StringsWithValues(clientId, clientSecret, role)) == 3
 
-	if stringsValues := StringsWithValues(username, password); len(stringsValues) != 0 &&
-		len(stringsValues) != 2 {
-
-		resp.Diagnostics.AddError(
-			"invalid attribute combination -> username/password",
-			"these attributes must be configured together: [username, password]",
-		)
-	}
-
-	if stringsValues := StringsWithValues(clientId, clientSecret, role); len(stringsValues) != 0 &&
-		len(stringsValues) != 3 {
-
-		resp.Diagnostics.AddError(
-			"invalid attribute combination -> oAuth",
-			"these attributes must be configured together: [client_id, client_secret, role]",
-		)
-	}
-
-	if role != "" {
-		validRoles := []string{"ADMINISTRATOR", "SITE_ADMIN", "AUTOMATOR",
-			"DEPLOYER", "ADVISOR", "OBSERVER", "OPERATIONAL_OBSERVER", "SHARED_ADVISOR",
-			"SHARED_OBSERVER", "REPORT_EDITOR"}
-		validRolefmt, _ := json.Marshal(validRoles)
-		if !slices.Contains(validRoles, role) {
-			msg := fmt.Sprintf("attribute role value must be one of: %s, got: %s", validRolefmt, role)
+	if useOAuth {
+		// The role must be a known Turbonomic role name (generated.RoleApiDTOName),
+		// matched case-sensitively.
+		if !generated.RoleApiDTOName(role).Valid() {
 			resp.Diagnostics.AddError(
 				"invalid attribute value match -> unknown role",
-				msg,
+				fmt.Sprintf("attribute role value must be a valid turbonomic role name "+
+					"(uppercase, for example ADMINISTRATOR or OBSERVER), got: %s", role),
+			)
+		}
+	} else {
+		switch len(StringsWithValues(username, password)) {
+		case 0:
+			resp.Diagnostics.AddError(
+				"missing turbonomic api credentials",
+				"configure either all of [client_id, client_secret, role] or both of [username, password]",
+			)
+		case 1:
+			resp.Diagnostics.AddError(
+				"invalid attribute combination -> username/password",
+				"these attributes must be configured together: [username, password]",
 			)
 		}
 	}
@@ -288,79 +277,71 @@ func (p *turbonomicProvider) Configure(ctx context.Context, req provider.Configu
 		return
 	}
 
-	// Create a new Turbonomic client using the configuration values
+	// Build credential parameters for both the v1 and v2 clients.
+	const apiOrigin = "turbonomic-terraform-provider"
 
-	newClientOpts := turboclient.ClientParameters{
+	v1Params := turboclient.ClientParameters{
 		Hostname:   hostname,
 		Skipverify: skipverify,
-		ApiInfo: turboclient.ApiInfo{
-			ApiOrigin: "turbonomic-terraform-provider",
-			Version:   p.version,
-		},
+		ApiInfo:    turboclient.ApiInfo{ApiOrigin: apiOrigin, Version: p.version},
+	}
+	v2Params := &v2.ClientParameters{
+		Hostname:   hostname,
+		Skipverify: skipverify,
+		ApiInfo:    v2.ApiInfo{ApiOrigin: apiOrigin, Version: p.version},
 	}
 
-	if username != "" {
-		newClientOpts.Username = username
-		newClientOpts.Password = password
-	} else if clientId != "" {
-		newClientOpts.OAuthCreds = turboclient.OAuthCreds{
+	if useOAuth {
+		v1Params.OAuthCreds = turboclient.OAuthCreds{
 			ClientId:     clientId,
 			ClientSecret: clientSecret,
-			Role:         turboclient.GetRolefromString(strings.ToUpper(role)),
+			Role:         turboclient.GetRolefromString(role),
+		}
+		v2Params.OAuthCreds = v2.OAuthCreds{
+			ClientId:     clientId,
+			ClientSecret: clientSecret,
+			Role:         role,
 		}
 	} else {
-		resp.Diagnostics.AddError(
-			"unable to create turbonomic api client",
-			"no credentials have been passed to the client. this should have been "+
-				"caught by the validators",
-		)
-		return
+		v1Params.Username = username
+		v1Params.Password = password
+		v2Params.Username = username
+		v2Params.Password = password
 	}
 
 	goClientCtx := tflog.NewSubsystem(ctx, "turbo-go-client", tflog.WithLevel(hclog.Debug))
 	logAdapter := logger.TfLogAdapter{}
 
 	client, err := turboclient.NewClient(
-		&newClientOpts,
+		&v1Params,
 		turboLogging.WithContext(goClientCtx),
 		turboLogging.WithLogger(&logAdapter))
 
 	if err != nil {
 		resp.Diagnostics.AddError(
-			"Unable to create Turbonomic API client",
-			"An unexpected error occurred when creating the Turbonomic API client. "+
-				"Verify that the hostname is reachable and that the credentials are correct.\n\n"+
-				"Error: "+err.Error(),
+			"unable to create turbonomic api client",
+			"an unexpected error occurred when creating the turbonomic api client. "+
+				"verify that the hostname is reachable and that the credentials are correct.\n\n"+
+				"error: "+err.Error(),
 		)
 		return
 	}
 
-	// Create v2 client for group operations using the same HTTP client as v1
-	// This ensures they share the same authenticated session
-	var v2Client *v2.Client
-	if concreteClient, ok := client.(*turboclient.Client); ok && concreteClient != nil && concreteClient.HTTPClient != nil {
-		v2Client, err = v2.NewClientWithHTTPClient(
-			concreteClient.HTTPClient,
-			hostname,
-			v2.ApiInfo{
-				ApiOrigin: "terraform-provider",
-				Version:   p.version,
-			},
+	// The v2 client authenticates independently of the v1 client (a second
+	// login), because the v1 HTTP client cannot be reused for OAuth.
+	v2Client, err := v2.NewClient(v2Params)
+	if err != nil {
+		resp.Diagnostics.AddWarning(
+			"unable to create turbonomic v2 api client",
+			"the v2 client could not be initialized. turbo-as-code resources and data sources that depend on it "+
+				"(for example groups, targets, users, workflows, schedules, roles, probes and policies) "+
+				"will not be available. error: "+err.Error(),
 		)
-		if err != nil {
-			resp.Diagnostics.AddWarning(
-				"Unable to create v2 client for group operations",
-				"The v2 client could not be initialized. Group resources will not be available. "+
-					"Error: "+err.Error(),
-			)
-			tflog.Error(ctx, "failed to create v2 client", map[string]interface{}{
-				"error": err.Error(),
-			})
-		} else {
-			tflog.Info(ctx, "successfully created v2 client for group operations")
-		}
+		tflog.Error(ctx, "failed to create v2 client", map[string]interface{}{
+			"error": err.Error(),
+		})
 	} else {
-		tflog.Warn(ctx, "v1 client does not provide HTTP client, v2 client cannot be created")
+		tflog.Info(ctx, "successfully created v2 client")
 	}
 
 	// ResourceData and DataSourceData both receive providerData so all

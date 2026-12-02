@@ -209,7 +209,7 @@ func (r *settingsPolicyResource) Schema(_ context.Context, _ resource.SchemaRequ
 							NestedObject: schema.NestedBlockObject{
 								Attributes: map[string]schema.Attribute{
 									"uuid": schema.StringAttribute{
-										Description: "Setting UUID (e.g. resizeTargetUtilizationVmem, moveVirtualMachine).",
+										Description: "Setting UUID (e.g. move, suspend, activate, storageMove, resizeVcpuUpInBetweenThresholds). Valid UUIDs are entity-type scoped — run GET /api/v3/settings/automationmanager on your Turbonomic instance to list all available specs.",
 										Required:    true,
 									},
 									"value": schema.StringAttribute{

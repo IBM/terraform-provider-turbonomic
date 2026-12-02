@@ -17,16 +17,16 @@ Manages a Turbonomic action execution schedule. Schedules restrict when automate
 resource "turbonomic_schedule" "one_time" {
   display_name = "One-Time Maintenance"
   start_date   = "2025-12-01T00:00"
-  start_time   = "2000-01-01T22:00"
-  end_time     = "2000-01-02T06:00"
+  start_time   = "2025-12-01T22:00"
+  end_time     = "2025-12-02T06:00"
   time_zone    = "America/New_York"
 }
 
 resource "turbonomic_schedule" "weekly" {
   display_name = "Weekend Maintenance Window"
   start_date   = "2025-01-01T00:00"
-  start_time   = "2000-01-01T22:00"
-  end_time     = "2000-01-02T06:00"
+  start_time   = "2025-01-01T22:00"
+  end_time     = "2025-01-02T06:00"
   time_zone    = "UTC"
 
   recurrence = {
@@ -38,8 +38,8 @@ resource "turbonomic_schedule" "weekly" {
 resource "turbonomic_schedule" "daily" {
   display_name = "Nightly Automation Window"
   start_date   = "2025-01-01T00:00"
-  start_time   = "2000-01-01T02:00"
-  end_time     = "2000-01-01T04:00"
+  start_time   = "2025-01-01T02:00"
+  end_time     = "2025-01-01T04:00"
   time_zone    = "UTC"
 
   recurrence = {
@@ -51,8 +51,8 @@ resource "turbonomic_schedule" "daily" {
 resource "turbonomic_schedule" "monthly" {
   display_name = "Monthly Patch Window"
   start_date   = "2025-01-01T00:00"
-  start_time   = "2000-01-01T22:00"
-  end_time     = "2000-01-02T06:00"
+  start_time   = "2025-01-01T22:00"
+  end_time     = "2025-01-02T06:00"
   time_zone    = "UTC"
 
   recurrence = {
@@ -70,7 +70,7 @@ resource "turbonomic_settings_policy" "with_schedule" {
   settings_managers {
     category = "automationmanager"
     settings {
-      uuid  = "moveVirtualMachine"
+      uuid  = "move"
       value = "AUTOMATIC"
     }
   }
@@ -82,9 +82,9 @@ resource "turbonomic_settings_policy" "with_schedule" {
 ### Required
 
 - `display_name` (String) Human-readable name of the schedule.
-- `end_time` (String) End time of the daily window in ISO 8601 format (e.g. 2000-01-02T06:00:00).
+- `end_time` (String) End time of the daily window in ISO 8601 format (YYYY-MM-DDTHH:MM:SS). Use the same date as start_time, or the next day for windows that cross midnight.
 - `start_date` (String) Start date/time of the schedule window in ISO 8601 local time (YYYY-MM-DDTHH:MM).
-- `start_time` (String) Start time of the daily window in ISO 8601 format (e.g. 2000-01-01T22:00:00).
+- `start_time` (String) Start time of the daily window in ISO 8601 format (YYYY-MM-DDTHH:MM:SS). The date portion must match start_date — it sets the effective start date of the schedule in Turbonomic.
 
 ### Optional
 

@@ -3,7 +3,6 @@ module github.com/IBM/terraform-provider-turbonomic
 go 1.26.0
 
 require (
-	github.com/IBM/turbonomic-go-client v1.10.0
 	github.com/google/uuid v1.6.0
 	github.com/hashicorp/copywrite v0.20.0
 	github.com/hashicorp/go-hclog v1.6.3
@@ -15,6 +14,7 @@ require (
 	github.com/hashicorp/terraform-plugin-log v0.10.0
 	github.com/hashicorp/terraform-plugin-testing v1.15.0
 	github.com/stretchr/testify v1.11.1
+	github.com/IBM/turbonomic-go-client v1.11.0
 )
 
 require (

@@ -70,6 +70,9 @@ type MockRoute struct {
 	ExpectedBody string
 	ResponseBody string
 	ResponseCode int
+	// ResponseFunc, when set, handles the request instead of the static
+	// ResponseCode/ResponseBody (ExpectedBody is ignored).
+	ResponseFunc http.HandlerFunc
 }
 
 func mockTurboServer(t *testing.T, routes []MockRoute) *httptest.Server {
@@ -77,6 +80,10 @@ func mockTurboServer(t *testing.T, routes []MockRoute) *httptest.Server {
 	server := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		for _, route := range routes {
 			if r.Method == route.Method && matchPath(route.Path, r.URL.Path) {
+				if route.ResponseFunc != nil {
+					route.ResponseFunc(w, r)
+					return
+				}
 				if len(route.ExpectedBody) > 0 {
 					body, _ := io.ReadAll(r.Body)
 					defer func() {

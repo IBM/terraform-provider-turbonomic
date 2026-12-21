@@ -1,0 +1,99 @@
+---
+page_title: "{{.Name}} {{.Type}} - {{.RenderedProviderName}}"
+subcategory: "Turbonomic"
+description: |-
+{{ .Description | trimspace | prefixlines "  " }}
+---
+
+# {{.Name}} ({{.Type}})
+
+{{ .Description | trimspace }}
+
+~> **Note** This data source is in PREVIEW. It is functional and supported but may have breaking changes before general availability.
+
+## Example Usage
+
+### Lookup by UUID
+
+{{ tffile "examples/data-sources/turbonomic_entity/data-source.tf" }}
+
+### Lookup by display name and class
+
+{{ tffile "examples/data-sources/turbonomic_entity/by_name_and_class.tf" }}
+
+{{ .SchemaMarkdown | trimspace }}
+
+## Entity types
+
+`class_name` takes one of the following entity types. Use the names exactly as written.
+
+- `Application`
+- `ApplicationComponent`
+- `ApplicationComponentSpec`
+- `ApplicationServer`
+- `AvailabilityZone`
+- `BusinessAccount`
+- `BusinessApplication`
+- `BusinessTransaction`
+- `BusinessUser`
+- `Chassis`
+- `CloudCommitment`
+- `CloudService`
+- `ComputeTier`
+- `Container`
+- `ContainerPlatformCluster`
+- `ContainerPod`
+- `ContainerSpec`
+- `DPod`
+- `DataCenter`
+- `DataWarehouse`
+- `DataWarehouseTier`
+- `Database`
+- `DatabaseServer`
+- `DatabaseServerTier`
+- `DatabaseTier`
+- `DesktopPool`
+- `DiskArray`
+- `DocumentCollection`
+- `HCIPhysicalMachine`
+- `HypervisorServer`
+- `IOModule`
+- `Internet`
+- `LoadBalancer`
+- `LogicalPool`
+- `Namespace`
+- `Network`
+- `NodeGroup`
+- `PhysicalMachine`
+- `PowerVMPhysicalMachine`
+- `ProcessorPool`
+- `Project`
+- `Region`
+- `Repository`
+- `ReservedInstance`
+- `Service`
+- `ServiceProvider`
+- `Storage`
+- `StorageController`
+- `StorageTier`
+- `StorageVolumeController`
+- `Switch`
+- `VPod`
+- `ViewPod`
+- `VirtualApplication`
+- `VirtualDataCenter`
+- `VirtualMachine`
+- `VirtualMachineSpec`
+- `VirtualVolume`
+- `WorkloadController`
+
+## Notes
+
+- **A search needs an entity type.** The Turbonomic search API requires one, so set `uuid`, or set `class_name` (alone or with `display_name`). `display_name` requires `class_name`. When `uuid` is set together with `display_name` and `class_name`, the entity found by `uuid` must match both.
+- **Not found gives a warning and null attributes.** When nothing matches, the data source warns `entity with matching criteria not found` and `id` and every computed attribute are null. It does not fail the run.
+- **Ambiguous criteria give a warning and null attributes.** When `class_name` alone matches several entities, the data source warns, lists the matches, and asks for `display_name`. If both are set and several entities still match, it asks for `uuid`. In both cases `id` and every computed attribute are null, so nothing downstream can use the wrong entity. Attributes you configured are kept as configured.
+- **Several entities.** Use the `turbonomic_entities` data source to read every match.
+- **Exact name matching.** `display_name` must match the whole name. It is case-sensitive unless `case_sensitive = false`.
+- **Tags.** Turbonomic tags can carry several values per key. Multiple values are joined with a comma.
+- **Cloud details.** `cloud_details` is null for entities that are not cloud entities. `account_id` is the Turbonomic UUID of the business account, which can be used in group criteria, not the native cloud account number.
+- **Scoped credentials.** Entities outside the scope of the configured user or OAuth client are not returned. A request the credentials are not allowed to make fails with `permission denied`.

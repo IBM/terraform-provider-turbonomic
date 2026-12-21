@@ -1,0 +1,97 @@
+---
+page_title: "{{.Name}} {{.Type}} - {{.RenderedProviderName}}"
+subcategory: "Turbonomic"
+description: |-
+{{ .Description | trimspace | prefixlines "  " }}
+---
+
+# {{.Name}} ({{.Type}})
+
+{{ .Description | trimspace }}
+
+~> **Note** This data source is in PREVIEW. It is functional and supported but may have breaking changes before general availability.
+
+## Example Usage
+
+### List entities of a class
+
+{{ tffile "examples/data-sources/turbonomic_entities/data-source.tf" }}
+
+### Select one of several entities with the same name
+
+{{ tffile "examples/data-sources/turbonomic_entities/select_by_tag.tf" }}
+
+{{ .SchemaMarkdown | trimspace }}
+
+## Entity types
+
+`class_name` takes one of the following entity types. Use the names exactly as written.
+
+- `Application`
+- `ApplicationComponent`
+- `ApplicationComponentSpec`
+- `ApplicationServer`
+- `AvailabilityZone`
+- `BusinessAccount`
+- `BusinessApplication`
+- `BusinessTransaction`
+- `BusinessUser`
+- `Chassis`
+- `CloudCommitment`
+- `CloudService`
+- `ComputeTier`
+- `Container`
+- `ContainerPlatformCluster`
+- `ContainerPod`
+- `ContainerSpec`
+- `DPod`
+- `DataCenter`
+- `DataWarehouse`
+- `DataWarehouseTier`
+- `Database`
+- `DatabaseServer`
+- `DatabaseServerTier`
+- `DatabaseTier`
+- `DesktopPool`
+- `DiskArray`
+- `DocumentCollection`
+- `HCIPhysicalMachine`
+- `HypervisorServer`
+- `IOModule`
+- `Internet`
+- `LoadBalancer`
+- `LogicalPool`
+- `Namespace`
+- `Network`
+- `NodeGroup`
+- `PhysicalMachine`
+- `PowerVMPhysicalMachine`
+- `ProcessorPool`
+- `Project`
+- `Region`
+- `Repository`
+- `ReservedInstance`
+- `Service`
+- `ServiceProvider`
+- `Storage`
+- `StorageController`
+- `StorageTier`
+- `StorageVolumeController`
+- `Switch`
+- `VPod`
+- `ViewPod`
+- `VirtualApplication`
+- `VirtualDataCenter`
+- `VirtualMachine`
+- `VirtualMachineSpec`
+- `VirtualVolume`
+- `WorkloadController`
+
+## Notes
+
+- **No match is an empty list.** Unlike `turbonomic_entity`, the data source does not fail when nothing matches. Check `length(entities)` where that matters.
+- **Large results.** All pages are read and returned in one list. For a broad `class_name`, set `limit` or `display_name` to keep the result small. When `limit` stops the search early, a warning is shown because more entities may match.
+- **Read timeout.** The read fails if the search takes longer than `timeouts.read` (default 10 minutes).
+- **Tags.** Multiple values for one tag key are joined with a comma.
+- **Cloud details.** `cloud_details` is null for entities that are not cloud entities. `account_id` is the Turbonomic UUID of the business account, not the native cloud account number.
+- **Scoped credentials.** Entities outside the scope of the configured user or OAuth client are not returned. A request the credentials are not allowed to make fails with `permission denied`.

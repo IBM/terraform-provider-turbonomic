@@ -1,0 +1,50 @@
+{
+    "uuid": "75923190000001",
+    "displayName": "payment-service-prod-01",
+    "className": "VirtualMachine",
+    "environmentType": "CLOUD",
+    "discoveredBy": {
+        "uuid": "75923160883984",
+        "displayName": "Dev",
+        "category": "Public Cloud",
+        "type": "AWS",
+        "readonly": false
+    },
+    "state": "ACTIVE",
+    "severity": "Normal",
+    "template": {
+        "uuid": "75923190251413",
+        "displayName": "m5.large",
+        "discovered": false,
+        "enableMatch": false
+    },
+    "aspects": {
+        "cloudAspect": {
+            "zone": {
+                "uuid": "75923190250706",
+                "displayName": "aws-us-east-2b",
+                "className": "AvailabilityZone"
+            },
+            "region": {
+                "uuid": "75923190250481",
+                "displayName": "aws-US East (Ohio)",
+                "className": "Region"
+            },
+            "businessAccount": {
+                "uuid": "75923180018400",
+                "displayName": "Development",
+                "className": "BusinessAccount"
+            },
+            "template": {
+                "uuid": "75923190251413",
+                "displayName": "m5.large",
+                "className": "ComputeTier"
+            },
+            "type": "CloudAspectApiDTO"
+        }
+    },
+    "tags": {
+        "env": ["prod"],
+        "team": ["payments", "platform"]
+    }
+}

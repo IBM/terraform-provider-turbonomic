@@ -247,7 +247,7 @@ In the UI you can see who created or last modified a policy. In Terraform you ca
 # Create a scoped observer user for this environment
 resource "turbonomic_user" "policy_observer" {
   username          = "ops-observer"
-  password          = var.observer_password # pragma: allowlist secret
+  password          = var.observer_password
   role_names        = ["OBSERVER"]
   scope_group_uuids = [turbonomic_group.prod_vms.uuid]
 }

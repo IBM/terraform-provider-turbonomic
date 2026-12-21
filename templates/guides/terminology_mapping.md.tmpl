@@ -326,7 +326,7 @@ resource "turbonomic_workflow" "resize_approval" {
   webhook_method      = "POST"
   webhook_auth_method = "BASIC"
   webhook_username    = "turbo-svc"
-  webhook_password    = var.webhook_password # pragma: allowlist secret
+  webhook_password    = var.webhook_password
 }
 ```
 
@@ -345,7 +345,7 @@ data "turbonomic_role" "observer" {
 
 resource "turbonomic_user" "alice" {
   username          = "alice"
-  password          = var.alice_password # pragma: allowlist secret
+  password          = var.alice_password
   role_names        = ["OBSERVER"]
   scope_group_uuids = [turbonomic_group.prod_vms.uuid]
 }

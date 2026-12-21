@@ -277,7 +277,6 @@ func (p *turbonomicProvider) Configure(ctx context.Context, req provider.Configu
 		return
 	}
 
-	// Build credential parameters for both the v1 and v2 clients.
 	const apiOrigin = "turbonomic-terraform-provider"
 
 	v1Params := turboclient.ClientParameters{
@@ -394,6 +393,8 @@ func (p *turbonomicProvider) DataSources(ctx context.Context) []func() datasourc
 		NewGoogleComputeInstanceDataSource,
 		NewAzurermMssqlDatabaseDataSource,
 		NewTargetDataSource,
+		NewEntityDataSource,
+		NewEntitiesDataSource,
 		NewGroupDataSource,
 		NewScheduleDataSource,
 		NewUserDataSource,
@@ -410,6 +411,7 @@ func (p *turbonomicProvider) DataSources(ctx context.Context) []func() datasourc
 		NewKubernetesVolumeDataSource,
 		NewAwsEKSNodeGroupDataSource,
 		NewAzurermAKSNodePoolDataSource,
+		NewDatabricksClusterDataSource,
 		NewGoogleGKENodePoolDataSource,
 		NewAwsEKSClusterDataSource,
 		NewAzurermAKSClusterDataSource,

@@ -1,0 +1,56 @@
+[
+  {
+    "uuid": "74000000000901",
+    "displayName": "etl-cluster [Driver]",
+    "className": "VirtualMachineSpec",
+    "discoveredBy": {
+      "uuid": "74000000000200",
+      "displayName": "adb-1111111111111111.1.azuredatabricks.net",
+      "type": "Databricks Workspace"
+    },
+    "aspects": {
+      "virtualMachineSpecAspect": {
+        "minSize": 1,
+        "maxSize": 1,
+        "desiredSize": 1,
+        "instanceTemplateInstanceType": "Standard_E16_v3"
+      }
+    }
+  },
+  {
+    "uuid": "74000000000001",
+    "displayName": "etl-cluster [Driver]",
+    "className": "VirtualMachineSpec",
+    "discoveredBy": {
+      "uuid": "74000000000100",
+      "displayName": "adb-1234567890123456.7.azuredatabricks.net",
+      "type": "Databricks Workspace"
+    },
+    "aspects": {
+      "virtualMachineSpecAspect": {
+        "minSize": 1,
+        "maxSize": 1,
+        "desiredSize": 1,
+        "instanceTemplateInstanceType": "Standard_DS4_v2"
+      }
+    }
+  },
+  {
+    "uuid": "74000000000002",
+    "displayName": "etl-cluster [Workers]",
+    "className": "VirtualMachineSpec",
+    "discoveredBy": {
+      "uuid": "74000000000100",
+      "displayName": "adb-1234567890123456.7.azuredatabricks.net",
+      "type": "Databricks Workspace"
+    },
+    "aspects": {
+      "virtualMachineSpecAspect": {
+        "minSize": 2,
+        "maxSize": 8,
+        "desiredSize": 4,
+        "instanceTemplateInstanceType": "Standard_DS3_v2"
+      }
+    }
+  }
+]

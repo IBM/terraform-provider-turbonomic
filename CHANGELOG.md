@@ -1,3 +1,15 @@
+## 2.4.0
+
+FEATURES:
+
+- **New Data Source:** `turbonomic_entity` - Look up a single entity by UUID, or by display name and entity type, and read its state, tags, discovering target, and cloud details.
+- **New Data Source:** `turbonomic_entities` - List the entities that match a display name and/or entity type, with the same metadata for each.
+- **New Data Source:** `turbonomic_databricks_cluster` - Retrieve Turbonomic's recommended driver and worker node types and worker counts for an Azure Databricks cluster. Falls back to the current cluster settings when no scale action is pending. Use the optional `cluster_id` to select one cluster when several clusters in the same workspace share the same name.
+
+NOTES:
+
+- Upgrade `golang.org/x/net` to v0.64.0 (resolves CVE-2026-78661, CVE-2026-97047)
+
 ## 2.3.0
 
 BUG FIXES:

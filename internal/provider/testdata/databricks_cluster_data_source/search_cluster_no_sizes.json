@@ -1,0 +1,32 @@
+[
+  {
+    "uuid": "74000000000001",
+    "displayName": "etl-cluster [Driver]",
+    "className": "VirtualMachineSpec",
+    "discoveredBy": {
+      "uuid": "74000000000100",
+      "displayName": "adb-1234567890123456.7.azuredatabricks.net",
+      "type": "Databricks Workspace"
+    },
+    "aspects": {
+      "virtualMachineSpecAspect": {
+        "instanceTemplateInstanceType": "Standard_DS4_v2"
+      }
+    }
+  },
+  {
+    "uuid": "74000000000002",
+    "displayName": "etl-cluster [Workers]",
+    "className": "VirtualMachineSpec",
+    "discoveredBy": {
+      "uuid": "74000000000100",
+      "displayName": "adb-1234567890123456.7.azuredatabricks.net",
+      "type": "Databricks Workspace"
+    },
+    "aspects": {
+      "virtualMachineSpecAspect": {
+        "instanceTemplateInstanceType": "Standard_DS3_v2"
+      }
+    }
+  }
+]

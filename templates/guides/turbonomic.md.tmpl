@@ -48,6 +48,8 @@ All 9 Turbonomic-native resources are available. Each creates and manages the co
 | [`turbonomic_timespan`](../data-sources/timespan.md) | List timespan (parking) schedules; filter by display name |
 | [`turbonomic_workflow`](../data-sources/workflow.md) | List discovered workflows; filter by type or display name |
 | [`turbonomic_entity_actions`](../data-sources/entity_actions.md) | Query pending actions across any entity type |
+| [`turbonomic_entity`](../data-sources/entity.md) | Look up one entity by UUID, or by display name and entity type |
+| [`turbonomic_entities`](../data-sources/entities.md) | List entities by display name and/or entity type |
 
 ---
 

@@ -1,0 +1,26 @@
+[
+    {
+        "uuid": "88000000000001",
+        "displayName": "vm-dup",
+        "className": "VirtualMachine",
+        "environmentType": "ONPREM",
+        "discoveredBy": {
+            "uuid": "1",
+            "displayName": "gcp-project-a",
+            "type": "GCP Project"
+        },
+        "state": "ACTIVE"
+    },
+    {
+        "uuid": "88000000000002",
+        "displayName": "vm-dup",
+        "className": "VirtualMachine",
+        "environmentType": "ONPREM",
+        "discoveredBy": {
+            "uuid": "2",
+            "displayName": "gcp-project-b",
+            "type": "GCP Project"
+        },
+        "state": "ACTIVE"
+    }
+]

@@ -18,12 +18,14 @@ package provider
 import (
 	"bytes"
 	"crypto/tls"
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"testing"
 	"time"
@@ -89,7 +91,7 @@ func mockTurboServer(t *testing.T, routes []MockRoute) *httptest.Server {
 					defer func() {
 						_ = r.Body.Close()
 					}()
-					if !bytes.Equal(bytes.TrimSpace(body), []byte(route.ExpectedBody)) {
+					if !bodiesEqual(bytes.TrimSpace(body), []byte(route.ExpectedBody)) {
 						http.Error(w, fmt.Sprintf("unexpected body: expected: %q, got %q", route.ExpectedBody, string(body)), http.StatusBadRequest)
 						return
 					}
@@ -118,6 +120,42 @@ func mockTurboServer(t *testing.T, routes []MockRoute) *httptest.Server {
 	})
 
 	return server
+}
+
+// bodiesEqual reports whether two request bodies are equal. When both are JSON
+// objects, a top-level "criteriaList" array is compared ignoring element order,
+// because the client builds extra search criteria from a map whose iteration
+// order is random.
+func bodiesEqual(got, want []byte) bool {
+	if bytes.Equal(got, want) {
+		return true
+	}
+	var g, w map[string]json.RawMessage
+	if json.Unmarshal(got, &g) != nil || json.Unmarshal(want, &w) != nil {
+		return false
+	}
+	return normalizeCriteria(g) == normalizeCriteria(w)
+}
+
+// normalizeCriteria re-serializes the object with "criteriaList" elements sorted.
+func normalizeCriteria(obj map[string]json.RawMessage) string {
+	if raw, ok := obj["criteriaList"]; ok {
+		var items []json.RawMessage
+		if json.Unmarshal(raw, &items) == nil {
+			strs := make([]string, len(items))
+			for i, it := range items {
+				strs[i] = string(it)
+			}
+			sort.Strings(strs)
+			sorted := make([]json.RawMessage, len(strs))
+			for i, s := range strs {
+				sorted[i] = json.RawMessage(s)
+			}
+			obj["criteriaList"], _ = json.Marshal(sorted)
+		}
+	}
+	out, _ := json.Marshal(obj) // map keys are marshaled in sorted order
+	return string(out)
 }
 
 func matchPath(pattern, path string) bool {

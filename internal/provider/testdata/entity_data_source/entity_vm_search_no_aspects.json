@@ -1,0 +1,14 @@
+[
+    {
+        "uuid": "75923190000001",
+        "displayName": "payment-service-prod-01",
+        "className": "VirtualMachine",
+        "environmentType": "CLOUD",
+        "discoveredBy": {
+            "uuid": "75923160883984",
+            "displayName": "Dev",
+            "type": "AWS"
+        },
+        "state": "ACTIVE"
+    }
+]

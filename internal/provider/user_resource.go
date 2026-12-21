@@ -112,7 +112,7 @@ func (r *userResource) Schema(_ context.Context, _ resource.SchemaRequest, resp 
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
-			"password": schema.StringAttribute{ // pragma: allowlist secret
+			"password": schema.StringAttribute{
 				Description: "Password for the user account. Write-only - never stored in state. " +
 					"Required on create for LOCAL users. Ignored for LDAP users.",
 				Optional:  true,
@@ -330,7 +330,7 @@ func (r *userResource) buildWriteDTO(ctx context.Context, plan userResourceModel
 		Username: plan.Username.ValueString(),
 	}
 
-	setIfKnown(&dto.Password, plan.Password, types.String.ValueString)       // pragma: allowlist secret
+	setIfKnown(&dto.Password, plan.Password, types.String.ValueString)
 	setIfKnown(&dto.DisplayName, plan.DisplayName, types.String.ValueString)
 	setIfKnown(&dto.LoginProvider, plan.LoginProvider, types.String.ValueString)
 	setIfKnown(&dto.Type, plan.Type, types.String.ValueString)

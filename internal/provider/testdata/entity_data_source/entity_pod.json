@@ -1,0 +1,15 @@
+{
+    "uuid": "75923190000002",
+    "displayName": "payment-service",
+    "className": "ContainerPod",
+    "environmentType": "ONPREM",
+    "discoveredBy": {
+        "uuid": "2",
+        "displayName": "k8s-1",
+        "type": "Kubernetes"
+    },
+    "state": "ACTIVE",
+    "tags": {
+        "app": ["payment"]
+    }
+}

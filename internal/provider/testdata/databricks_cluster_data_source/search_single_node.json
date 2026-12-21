@@ -1,0 +1,20 @@
+[
+  {
+    "uuid": "74000000000011",
+    "displayName": "solo-cluster [Single Node]",
+    "className": "VirtualMachineSpec",
+    "discoveredBy": {
+      "uuid": "74000000000100",
+      "displayName": "adb-1234567890123456.7.azuredatabricks.net",
+      "type": "Databricks Workspace"
+    },
+    "aspects": {
+      "virtualMachineSpecAspect": {
+        "minSize": 1,
+        "maxSize": 1,
+        "desiredSize": 1,
+        "instanceTemplateInstanceType": "Standard_DS4_v2"
+      }
+    }
+  }
+]

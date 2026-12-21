@@ -1,0 +1,23 @@
+[
+  {
+    "uuid": "9000001",
+    "actionType": "SCALE",
+    "actionState": "READY",
+    "actionMode": "MANUAL",
+    "currentEntity": {
+      "uuid": "74000000000900",
+      "displayName": "Standard_DS4_v2",
+      "className": "ComputeTier"
+    },
+    "newEntity": {
+      "uuid": "74000000000901",
+      "displayName": "Standard_DS3_v2",
+      "className": "ComputeTier"
+    },
+    "target": {
+      "uuid": "74000000000001",
+      "displayName": "etl-cluster [Driver]",
+      "className": "VirtualMachineSpec"
+    }
+  }
+]

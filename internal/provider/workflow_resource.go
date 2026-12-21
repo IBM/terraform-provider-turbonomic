@@ -173,7 +173,7 @@ func (r *workflowResource) Schema(_ context.Context, _ resource.SchemaRequest, r
 				Description: "Username for BASIC authentication.",
 				Optional:    true,
 			},
-			"webhook_password": schema.StringAttribute{ // pragma: allowlist secret
+			"webhook_password": schema.StringAttribute{
 				Description: "Password for BASIC authentication. Write-only - never stored in state.",
 				Optional:    true,
 				Sensitive:   true,
@@ -342,7 +342,7 @@ func buildWorkflowWriteDTO(plan workflowResourceModel) workflowWriteDTO {
 		setIfKnown(&aspect.Template, plan.WebhookTemplate, types.String.ValueString)
 		setIfKnown(&aspect.AuthenticationMethod, plan.WebhookAuthMethod, types.String.ValueString)
 		setIfKnown(&aspect.Username, plan.WebhookUsername, types.String.ValueString)
-		setIfKnown(&aspect.Password, plan.WebhookPassword, types.String.ValueString) // pragma: allowlist secret
+		setIfKnown(&aspect.Password, plan.WebhookPassword, types.String.ValueString)
 		setIfKnown(&aspect.TrustSelfSignedCerts, plan.WebhookTrustSelfSigned, types.Bool.ValueBool)
 		dto.TypeSpecificDetails = aspect
 	}

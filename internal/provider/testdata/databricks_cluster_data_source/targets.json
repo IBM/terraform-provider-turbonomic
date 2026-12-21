@@ -1,0 +1,26 @@
+[
+  {
+    "uuid": "74000000000200",
+    "displayName": "adb-1111111111111111.1.azuredatabricks.net",
+    "category": "Cloud Native",
+    "type": "Databricks Workspace",
+    "inputFields": [
+      {
+        "name": "workspaceUrl",
+        "value": "https://adb-1111111111111111.1.azuredatabricks.net/"
+      }
+    ]
+  },
+  {
+    "uuid": "74000000000100",
+    "displayName": "adb-1234567890123456.7.azuredatabricks.net",
+    "category": "Cloud Native",
+    "type": "Databricks Workspace",
+    "inputFields": [
+      {
+        "name": "workspaceUrl",
+        "value": "https://adb-1234567890123456.7.azuredatabricks.net/"
+      }
+    ]
+  }
+]

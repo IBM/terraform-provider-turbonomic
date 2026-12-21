@@ -1,0 +1,36 @@
+[
+    {
+        "uuid": "75923190000001",
+        "displayName": "payment-service",
+        "className": "VirtualMachine",
+        "environmentType": "ONPREM",
+        "discoveredBy": {
+            "uuid": "1",
+            "displayName": "vcenter-1",
+            "type": "vCenter"
+        },
+        "state": "ACTIVE"
+    },
+    {
+        "uuid": "75923190000002",
+        "displayName": "payment-service",
+        "className": "ContainerPod",
+        "environmentType": "ONPREM",
+        "discoveredBy": {
+            "uuid": "2",
+            "displayName": "k8s-1",
+            "type": "Kubernetes"
+        },
+        "state": "ACTIVE",
+        "tags": {
+            "app": ["payment"]
+        }
+    },
+    {
+        "uuid": "75923190000003",
+        "displayName": "payment-service-extra",
+        "className": "VirtualMachine",
+        "environmentType": "ONPREM",
+        "state": "ACTIVE"
+    }
+]
